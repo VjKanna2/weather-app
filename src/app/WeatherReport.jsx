@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import weatherStyles from '@/styles/Weather.module.css';
 import { camelCase } from '@/utils/Functions';
 
-const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWeather, weatherData }) => {
+const WeatherReport = ({ location, setLocation, getWeather, userBasedWeather, weatherData }) => {
 
     const [data, setData] = useState(null);
 
@@ -61,7 +61,7 @@ const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWea
                 </button>
             </div>
 
-            {data !== null &&
+            {data && Object.keys(data).length > 0 &&
                 <div className="p-3 w-full h-full lg:w-2/3">
 
                     <div className={`currentWeather ${weatherStyles.gridBox} p-4`}>
@@ -75,13 +75,13 @@ const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWea
                                 <img src={`https://openweathermap.org/img/wn/${data.icon}@2x.png`} className='mr-2 w-32' />
                                 <div className='flex flex-col'>
                                     <p className="font-semibold text-gray-800 text-3xl">{camelCase(data.weather)}</p>
-                                    <p className="text-md text-gray-600">{camelCase(data.weatherDesc)}</p>
+                                    <p className="text-md text-gray-700">{camelCase(data.weatherDesc)}</p>
                                 </div>
                             </div>
                             <div className="currentWeather_condition-temprature text-center">
                                 <p className="text-5xl font-bold text-gray-800">{data.temperature}°C</p>
-                                <p className="text-sm text-gray-500">Feels like {data.feelsLike}°C</p>
-                                <p className="text-sm text-gray-500">↕ Min/Max: {data.minTemp}°C / {data.maxTemp}°C</p>
+                                <p className="text-sm text-gray-700">Feels like {data.feelsLike}°C</p>
+                                <p className="text-sm text-gray-700">↕ Min/Max: {data.minTemp}°C / {data.maxTemp}°C</p>
                             </div>
                         </div>
 
@@ -104,7 +104,7 @@ const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWea
                             </div>
                         </div>
 
-                        <div className="text-center text-sm text-gray-600 mt-4">
+                        <div className="text-center text-sm text-gray-800 mt-4">
                             ⏰ Last updated: {data.lastUpdated !== undefined ? unixToIST(data.lastUpdated) : '--:--'} IST
                         </div>
 
@@ -113,7 +113,7 @@ const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWea
                 </div>
             }
 
-            {data !== null &&
+            {data && Object.keys(data).length > 0 &&
                 <div className="p-3 w-full lg:w-1/3 font-[var(--font-roboto)]">
                     <div className={`${weatherStyles.gridBox} p-4`}>
                         <div className="flex flex-wrap items-center mb-6">
