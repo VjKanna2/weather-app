@@ -43,7 +43,7 @@ const Home = () => {
             userBasedWeather(home.latitude, home.longitude);
         } else if (userId !== '' && (home !== '' && home.place !== '')) {
             getWeather(home.place);
-        } else getWeather('Trichy');
+        } else userBasedWeather();
     }
 
     const setWeatherState = (weatherDetails) => {
@@ -114,7 +114,7 @@ const Home = () => {
                     const weather = (data.Data.weather[0]?.main).toLowerCase();
                     setSrcVideo(setDynamicBackground(weather));
                     setWeatherState(data?.Data);
-                    if (home === '') {
+                    if (userId && home === '') {
                         setPopup({
                             show: true,
                             message: 'Would You Like To Add Your Current Location As Home?',
@@ -135,12 +135,23 @@ const Home = () => {
                 } else if (data.Status === 'Not Found') {
                     setPopup({ show: true, message: `${camelCase(location)} - ${camelCase(data.Message)}`, image: 'images/Alert.svg', actions: [] });
                 }
-            } else if (response.status === 401) {
-                setPopup({ show: true, message: 'Session Ended. Please Login To Continue', image: 'images/SessionEnded.svg', actions: [] });
             }
         } catch (error) {
             console.error('Error Getting Weather', error);
             setWeatherData({});
+            setPopup({
+                show: true,
+                message: 'User Blocked Location Access, Please Change Your Browser Settings',
+                image: 'images/Alert.svg',
+                actions: [
+                    {
+                        label: 'OK', className: 'bg-green-600 hover:bg-green-700 w-full', onClick: () => {
+                            getWeather('Trichy');
+                            closePopUp();
+                        }
+                    },
+                ]
+            });
         } finally {
             setLocation('');
             setIsLoading(false);

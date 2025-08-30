@@ -40,7 +40,7 @@ const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWea
                 <input type="text"
                     placeholder='Enter Location'
                     value={location}
-                    className={`${weatherStyles.textBox} ${userId !== '' ? 'w-[60%]' : 'w-[72%]'} py-2 px-4 outline-0`}
+                    className={`${weatherStyles.textBox} w-[60%] py-2 px-4 outline-0`}
                     onChange={(e) => {
                         const value = e.target.value;
                         const filtered = value.replace(/[0-9]/g, '');
@@ -53,14 +53,12 @@ const WeatherReport = ({ userId, location, setLocation, getWeather, userBasedWea
                 >
                     Search
                 </button>
-                {userId !== "" &&
-                    <button type='button'
-                        className="w-[10%] p-2 rounded-lg bg-white text-[#0957DE] font-[var(--custom-open-sans)] cursor-pointer"
-                        onClick={() => userBasedWeather()}
-                    >
-                        📍
-                    </button>
-                }
+                <button type='button'
+                    className="w-[10%] p-2 rounded-lg bg-white text-[#0957DE] font-[var(--custom-open-sans)] cursor-pointer"
+                    onClick={() => userBasedWeather()}
+                >
+                    📍
+                </button>
             </div>
 
             {data !== null &&
