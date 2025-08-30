@@ -201,7 +201,6 @@ const Home = () => {
                 <Header />
                 <div className="w-full p-4 sm:p-8 sm:pt-4 md:p-12 md:pt-8">
                     <WeatherReport
-                        userId={userId}
                         location={location}
                         setLocation={setLocation}
                         getWeather={getWeather}

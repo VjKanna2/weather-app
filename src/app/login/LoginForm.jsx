@@ -169,7 +169,7 @@ const LoginForm = () => {
                                 name='MailID'
                                 type="email"
                                 placeholder='Enter Mail ID'
-                                autoComplete="new-mail"
+                                autoComplete="off"
                                 className={`${loginStyles.textBox} focus:outline-none p-2`}
                                 value={loginCredentials.mailId}
                                 onChange={(e) => {
