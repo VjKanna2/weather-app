@@ -19,7 +19,7 @@ export const GET = async (request) => {
 
     try {
         const response = await axios.get(url);
-        const result = await response.data
+        const result = await response.data;
         return NextResponse.json({ 'Status': 'Success', 'Data': result }, { status: 200 });
     } catch (error) {
         return NextResponse.json({ 'Status': 'Not Found', 'Message': error.response.data?.message }, { status: 200 });
@@ -28,17 +28,17 @@ export const GET = async (request) => {
 
 export const POST = async (request) => {
 
-    const response = await isAuthUser(request);
-    if (response instanceof NextResponse) return response
+    // const response = await isAuthUser(request);
+    // if (response instanceof NextResponse) return response
 
     const body = await request.json();
-    const { latitude, longitude } = await body
+    const { latitude, longitude } = await body;
 
-    let url = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=metric&appid=${KEY}`
+    let url = `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=metric&appid=${KEY}`;
 
     try {
-        const weather = await axios.get(url)
-        const result = await weather.data
+        const weather = await axios.get(url);
+        const result = await weather.data;
         return NextResponse.json({ 'Status': 'Success', 'Data': result }, { status: 200 });
     } catch (error) {
         return NextResponse.json({ 'Status': 'Not Found', 'Message': error.response.data?.message }, { status: 200 });
