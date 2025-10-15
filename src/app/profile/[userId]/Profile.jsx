@@ -1,13 +1,13 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { getUserData, loggedUserHome, loggedUserJoinedOn, loggedUserMail, loggedUserName } from '@/app/slices/User'
+import { getUserData, loggedUserHome, loggedUserJoinedOn, loggedUserMail, loggedUserName, userLoggedOn } from '@/app/slices/User'
 import { useRouter } from 'next/navigation'
 import profileStyles from '@/styles/Profile.module.css'
 import { PostApi } from '@/lib/ApiCall'
 import Loader from '@/components/Loader'
 import PopUp from '@/components/PopUp'
-import { getUserLocation } from '@/utils/Functions'
+import { camelCase, getUserLocation } from '@/utils/Functions'
 
 const Profile = ({ paramsValue }) => {
 
@@ -18,6 +18,7 @@ const Profile = ({ paramsValue }) => {
     const mail = useSelector(loggedUserMail);
     const joinedOn = useSelector(loggedUserJoinedOn);
     const home = useSelector(loggedUserHome);
+    const loggenOn = useSelector(userLoggedOn);
 
     const [isLoading, setIsLoading] = useState(false);
     const [showAddEdit, setShowAddEdit] = useState(false);
@@ -28,9 +29,9 @@ const Profile = ({ paramsValue }) => {
         image: ''
     });
 
-    useEffect(() => {
-        if (paramsValue !== name) router.replace('/');
-    }, [paramsValue]);
+    // useEffect(() => {
+    //     if (paramsValue !== name) router.replace('/');
+    // }, [paramsValue]);
 
     const addEditHome = async (type) => {
         try {
@@ -48,82 +49,142 @@ const Profile = ({ paramsValue }) => {
             const response = await PostApi('Location/Home', payload);
             if (response.data !== null && response.data.Status === 'Success') {
                 dispatch(getUserData());
-                setPopup({ show: true, image: 'successAnimation', message: response.data.Message });
+                setPopup({ show: true, image: 'successAnimation', message: camelCase(response.data.Message) });
                 setShowAddEdit(false);
                 setPlace('');
+            } else if (response.data !== null && response.data.Status === 'Fail') {
+                setPopup({ show: true, image: '/images/Alert.svg', message: camelCase(response.data.Data) });
             }
         } catch (error) {
             console.error('Error While Add/Edit Home :', error)
-            setPopup({ show: true, image: 'images/Alert.svg', message: response.data.Message });
         } finally {
             setIsLoading(false);
         }
     }
 
     return (
-        <div className=" PROFILE_GRID
-            grid gap-2 grid-cols-6 grid-rows-5 
-            md:grid-cols-5 md:grid-rows-4"
-        >
-            <div className={`flex flex-col ${profileStyles.gridBox}
-                col-span-6 row-span-2 
-                md:col-span-2 md:row-span-3`}
-            >
-                <div className="mx-auto">
-                    <img src="/images/User.jpg" className='w-[95px] md:w-[250px] rounded-full' />
-                    <p className={profileStyles.name}>{name}</p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <div className="col-span-1 lg:col-span-4">
+                <div className={`${profileStyles.profileCard} relative overflow-hidden group`}>
+                    <div className="relative flex flex-col items-center p-8 text-center">
+                        <div className="relative mb-6">
+                            <div className={`${profileStyles.profileImageContainer}`}>
+                                <img
+                                    src="/images/User.jpg"
+                                    alt="Profile"
+                                    className={`${profileStyles.profileImage}`}
+                                />
+                            </div>
+                            <div className={`${profileStyles.onlineIndicator}`}></div>
+                        </div>
+                        <h2 className={`${profileStyles.profileName}`}>{name}</h2>
+                        <div className="flex gap-3 mt-4 opacity-80">
+                            <span className={`${profileStyles.statusBadge} ${profileStyles.activeBadge}`}>
+                                Active
+                            </span>
+                            <span className={`${profileStyles.statusBadge} ${profileStyles.verifiedBadge}`}>
+                                ✓ Verified
+                            </span>
+                        </div>
+                        <p className={`${profileStyles.lastActive} mt-3`}>Logged On: {new Date(loggenOn).toLocaleString("en-GB", { timeZone: "Asia/Kolkata" })}</p>
+                    </div>
                 </div>
             </div>
-            <div
-                className={`flex flex-col ${profileStyles.gridBox}
-                    col-span-6 row-start-3
-                    md:col-start-3 md:col-span-3 md:row-start-auto
-                `}
-            >
-                <label className={profileStyles.contentHeading} htmlFor="mail">Mail ID</label>
-                <p className={profileStyles.contentValue}>{mail}</p>
-            </div>
-            <div
-                className={`flex flex-col ${profileStyles.gridBox}
-                    col-span-6 row-start-4 
-                    md:col-start-3 md:col-span-3 md:row-start-2
-                `}
-            >
-                <label className={profileStyles.contentHeading} htmlFor="joinedOn">Joined On</label>
-                <p className={profileStyles.contentValue}>{new Date(joinedOn).toLocaleDateString("en-GB")}</p>
-            </div>
-            <div
-                className={`flex flex-col ${profileStyles.gridBox}
-                    col-span-6 row-start-5
-                    md:col-start-3 md:col-span-3 md:row-start-3 md:row-span-2
-                `}
-            >
-                <label className={profileStyles.contentHeading} htmlFor="Recent">Home</label>
-                <p className={profileStyles.contentValue}>{home.place}</p>
-                <button className='bg-[#0957DE] text-white text-sm w-1/2 py-2 rounded-lg mt-3 cursor-pointer' onClick={() => setShowAddEdit(!showAddEdit)}>
-                    {home.place != "" ? "Edit" : "Add"} Home Location
-                </button>
-                {showAddEdit && <div className='flex items-center mt-3'>
-                    <input
-                        placeholder='Enter location to add home'
-                        className='bg-white text-[#0957DE] p-2 border rounded-lg mr-3'
-                        value={place}
-                        onChange={(e) => setPlace(e.target.value)}
-                    />
-                    <p className="text-white bg-[#0957DE] py-2 px-3 rounded-lg mr-3 cursor-pointer" onClick={() => addEditHome('place')}>
-                        Add
-                    </p>
-                    <p className="bg-white py-2 px-3 rounded-lg cursor-pointer" onClick={() => addEditHome('locate')}>
-                        📍
-                    </p>
-                </div>}
+
+            <div className="col-span-1 lg:col-span-8 space-y-6">
+                <div className={`${profileStyles.infoCard} relative overflow-hidden group`}>
+                    <div className="relative p-6">
+                        <div className="flex items-center mb-4">
+                            <div className={`${profileStyles.infoIcon} mr-4`}>
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 className={`${profileStyles.infoTitle}`}>Email Address</h3>
+                        </div>
+                        <p className={`${profileStyles.infoValue}`}>{mail}</p>
+                    </div>
+                </div>
+
+                <div className={`${profileStyles.infoCard} relative overflow-hidden group`}>
+                    <div className="relative p-6">
+                        <div className="flex items-center mb-4">
+                            <div className={`${profileStyles.infoIcon} mr-4`}>
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3 className={`${profileStyles.infoTitle}`}>Member Since</h3>
+                        </div>
+                        <p className={`${profileStyles.infoValue}`}>
+                            {new Date(joinedOn).toLocaleDateString("en-GB")}
+                        </p>
+                    </div>
+                </div>
+
+                <div className={`${profileStyles.infoCard} relative overflow-hidden group`}>
+                    <div className="relative p-6">
+                        <div className="flex items-center mb-4">
+                            <div className={`${profileStyles.infoIcon} mr-4`}>
+                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <h3 className={`${profileStyles.infoTitle}`}>Home Location</h3>
+                        </div>
+
+                        <div className="space-y-4">
+                            <p className={`${profileStyles.infoValue} mb-4`}>{home.place ? home.place : 'No home location set'}</p>
+                            <button
+                                className={`${profileStyles.editAddButton}`}
+                                onClick={() => setShowAddEdit(!showAddEdit)}
+                            >
+                                {home.place ? 'Edit' : 'Add Home'} Location
+                            </button>
+                        </div>
+
+                        {showAddEdit && (
+                            <div className={`${profileStyles.locationInputContainer}`}>
+                                <div className="flex flex-col sm:flex-row gap-3">
+                                    <input
+                                        placeholder="Enter your home location"
+                                        className={`${profileStyles.locationInput}`}
+                                        value={place}
+                                        onChange={(e) => setPlace(e.target.value)}
+                                    />
+                                    <div className='flex gap-3'>
+                                        <button
+                                            className={`${profileStyles.saveButton}`}
+                                            onClick={() => addEditHome('place')}
+                                        >
+                                            Update
+                                        </button>
+                                        <button
+                                            className={`${profileStyles.locateButton}`}
+                                            onClick={() => addEditHome('locate')}
+                                            title="Use current location"
+                                        >
+                                            📍
+                                        </button>
+                                    </div>
+                                </div>
+                                <button
+                                    className={`${profileStyles.cancelButton}`}
+                                    onClick={() => setShowAddEdit(false)}
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
             </div>
             {isLoading && <Loader />}
             <PopUp
                 show={popup.show}
-                onClose={() =>
-                    setPopup({ show: false, message: '', image: '' })
-                }
+                onClose={() => setPopup({ show: false, message: '', image: '' })}
                 closeBtn={true}
                 message={popup.message}
                 image={popup.image}

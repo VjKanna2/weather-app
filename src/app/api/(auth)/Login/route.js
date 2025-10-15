@@ -16,7 +16,7 @@ export const POST = async (request) => {
         return NextResponse.json({ 'Status': 'Fail', 'Message': 'Invalid credentials' }, { status: 401 });
     }
 
-    userData.lastVisit = new Date()
+    userData.loggenOn = new Date()
     await userData.save()
 
     const token = await getToken(userData);

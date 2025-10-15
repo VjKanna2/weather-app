@@ -93,7 +93,7 @@ const Home = () => {
                 setPopup({ show: true, image: 'successAnimation', message: response.data.Message, actions: [] });
             }
         } catch (error) {
-            setPopup({ show: true, image: 'images/Alert.svg', message: response.data.Message, actions: [] });
+            setPopup({ show: true, image: '/images/Alert.svg', message: response.data.Message, actions: [] });
         } finally {
             setIsLoading(false);
         }
@@ -120,7 +120,7 @@ const Home = () => {
                         setPopup({
                             show: true,
                             message: 'Would You Like To Add Your Current Location As Home?',
-                            image: 'images/Ask.png',
+                            image: '/images/Ask.png',
                             actions: [
                                 { label: 'NO', className: 'bg-red-600', onClick: closePopUp },
                                 {
@@ -135,7 +135,7 @@ const Home = () => {
                         });
                     }
                 } else if (data.Status === 'Not Found') {
-                    setPopup({ show: true, message: `${camelCase(location)} - ${camelCase(data.Message)}`, image: 'images/Alert.svg', actions: [] });
+                    setPopup({ show: true, message: `${camelCase(location)} - ${camelCase(data.Message)}`, image: '/images/Alert.svg', actions: [] });
                 }
             }
         } catch (error) {
@@ -144,7 +144,7 @@ const Home = () => {
             setPopup({
                 show: true,
                 message: 'User Blocked Location Access, Please Change Your Browser Settings',
-                image: 'images/Alert.svg',
+                image: '/images/Alert.svg',
                 actions: [
                     {
                         label: 'OK', className: 'bg-green-600 hover:bg-green-700 w-full', onClick: () => {
@@ -163,7 +163,7 @@ const Home = () => {
     const getWeather = async (place) => {
         if (location == '' && !place) return;
         if (userId === "" && location !== 'Trichy' && !place) {
-            setPopup({ show: true, message: 'Please Login To Continue', image: 'images/LoginToContinue.svg', actions: [] });
+            setPopup({ show: true, message: 'Please Login To Continue', image: '/images/LoginToContinue.svg', actions: [] });
             return;
         }
         try {
@@ -175,9 +175,9 @@ const Home = () => {
                 setSrcVideo(setDynamicBackground(weatherBackground));
                 setWeatherState(data?.Data);
             } else if (response.status === 401) {
-                setPopup({ show: true, message: 'Please Login To Continue', image: 'images/LoginToContinue.svg', actions: [] });
+                setPopup({ show: true, message: 'Please Login To Continue', image: '/images/LoginToContinue.svg', actions: [] });
             } else if (data.Status === 'Not Found') {
-                setPopup({ show: true, message: `${camelCase(location)} - ${camelCase(data.Message)}`, image: 'images/Alert.svg', actions: [] });
+                setPopup({ show: true, message: `${camelCase(location)} - ${camelCase(data.Message)}`, image: '/images/Alert.svg', actions: [] });
             }
         } catch (error) {
             console.error('Error Fetching Weather', error);
