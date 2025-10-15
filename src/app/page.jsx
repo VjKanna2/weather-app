@@ -114,7 +114,9 @@ const Home = () => {
                     const weather = (data.Data.weather[0]?.main).toLowerCase();
                     setSrcVideo(setDynamicBackground(weather));
                     setWeatherState(data?.Data);
-                    if (userId && home === '') {
+                    const isSetHomeShown = sessionStorage.getItem('AskSetHome');
+                    if (userId && home === '' && (isSetHomeShown !== true || isSetHomeShown == null || isSetHomeShown == undefined)) {
+                        sessionStorage.setItem('AskSetHome', true);
                         setPopup({
                             show: true,
                             message: 'Would You Like To Add Your Current Location As Home?',
