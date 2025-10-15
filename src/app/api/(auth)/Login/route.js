@@ -10,14 +10,17 @@ export const POST = async (request) => {
 
     await ConnectDB();
 
-    const isThereUser = await UserData.findOne({ mailId: mailId });
+    const userData = await UserData.findOne({ mailId: mailId });
 
-    if (!isThereUser || !(await bcrypt.compare(password, isThereUser.password))) {
+    if (!userData || !(await bcrypt.compare(password, userData.password))) {
         return NextResponse.json({ 'Status': 'Fail', 'Message': 'Invalid credentials' }, { status: 401 });
     }
 
-    const token = await getToken(isThereUser);
-    const refresh = await refreshToken(isThereUser);
+    userData.lastVisit = new Date()
+    await userData.save()
+
+    const token = await getToken(userData);
+    const refresh = await refreshToken(userData);
 
     const response = NextResponse.json({ 'Status': 'Success', 'Message': 'Logged In Successfully' }, { status: 200 });
 
