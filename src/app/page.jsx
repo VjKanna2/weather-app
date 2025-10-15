@@ -23,7 +23,7 @@ const Home = () => {
     const [location, setLocation] = useState('');
     const [weatherData, setWeatherData] = useState({});
 
-    const [srcVideo, setSrcVideo] = useState('videos/Sunny.mp4');
+    const [srcVideo, setSrcVideo] = useState(setDynamicBackground("sunny"));
     const [videoSpeed, setVideoSpeed] = useState(1);
 
     const [popup, setPopup] = useState({
@@ -102,12 +102,12 @@ const Home = () => {
     const userBasedWeather = async (lat, lon) => {
         try {
 
+            setIsLoading(true);
             let location
             if (!lat && !lon) location = await getUserLocation();
             else location = { latitude: lat, longitude: lon }
 
             if (location.latitude !== '' && location.longitude !== '') {
-                setIsLoading(true);
                 const response = await PostApi('Weather', location)
                 const data = response.data;
                 if (data !== null && data.Status === 'Success') {
