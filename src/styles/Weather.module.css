@@ -1,4 +1,4 @@
-.gridBox {
+/* .gridBox {
     background: #ffffff69;
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 0.5rem;
@@ -9,4 +9,236 @@
     font-family: var(--custom-open-sans);
     background: white;
     border-radius: 0.5rem;
+} */
+
+/* Container Common Styles */
+.searchBar,
+.mainCard,
+.detailsCard {
+    background: #00000082;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.searchBar:hover,
+.mainCard:hover,
+.detailsCard:hover {
+    border-color: rgba(9, 87, 222, 0.3);
+    box-shadow: 0 20px 50px rgba(9, 87, 222, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Search */
+.searchInput {
+    background: transparent;
+    font-size: 1.1rem;
+    color: #FFFFFF;
+    padding: 1.25rem 1.5rem;
+    flex: 1;
+    border: none;
+    outline: none;
+}
+
+.searchInput::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.searchInput:focus {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.searchButton {
+    background: #0957DE;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 1.25rem 1.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.searchButton:hover {
+    background: #0747b3;
+    box-shadow: 0 4px 15px rgba(9, 87, 222, 0.3);
+}
+
+.locationButton {
+    background: rgba(9, 87, 222, 0.2);
+    font-size: 1.2rem;
+    padding: 1.25rem 1.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.locationButton:hover {
+    background: rgba(9, 87, 222, 0.3);
+}
+
+/* Main Weather */
+.locationIcon,
+.timeIcon,
+.detailIcon {
+    background: rgba(9, 87, 222, 0.2);
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(9, 87, 222, 0.3);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.locationName {
+    color: #FFFFFF;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.updatedOn,
+.weatherDescription,
+.tempDetails {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+.weatherIcon {
+    width: 120px;
+    height: 120px;
+    /* filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3)); */
+}
+
+.weatherCondition {
+    color: #FFFFFF;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.temperature {
+    color: #FFFFFF;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin: 0;
+}
+
+.timeCard {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+}
+
+.timeCard:hover {
+    background: rgba(9, 87, 222, 0.1);
+    border-color: rgba(9, 87, 222, 0.3);
+}
+
+.timeLabel {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin: 0.5rem 0 0 0;
+}
+
+.timeValue {
+    color: #FFFFFF;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0 0;
+}
+
+/* Weather Details */
+.detailsHeader {
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.detailItemBg {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+}
+
+.detailItemBg:hover {
+    background: rgba(9, 87, 222, 0.1);
+    border-color: rgba(9, 87, 222, 0.3);
+}
+
+.detailLabel {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+.detailValue {
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-align: right;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .locationName {
+        font-size: 1.5rem;
+    }
+
+    .temperature {
+        font-size: 3.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .mainCard {
+        padding: 1.5rem;
+    }
+
+    .temperature {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .searchBar,
+    .mainCard,
+    .detailsCard {
+        border-radius: .75rem;
+    }
+
+    .searchInput,
+    .searchButton,
+    .locationButton {
+        padding: 0.65rem 0.75rem;
+    }
+}
+
+/* Animation */
+@keyframes themePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(9, 87, 222, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(9, 87, 222, 0);
+    }
+}
+
+.searchButton:hover {
+    animation: themePulse 1.5s infinite;
 }
