@@ -153,7 +153,7 @@ const WeatherReport = ({ location, setLocation, getWeather, userBasedWeather, we
                         type="text"
                         placeholder="Search for city or location"
                         value={location}
-                        className={weatherStyles.searchInput}
+                        className={`${weatherStyles.searchInput} min-w-0`}
                         onChange={(e) => {
                             const value = e.target.value;
                             const filtered = value.replace(/[0-9]/g, '');
@@ -162,14 +162,14 @@ const WeatherReport = ({ location, setLocation, getWeather, userBasedWeather, we
                     />
                     <button
                         type="button"
-                        className={weatherStyles.searchButton}
+                        className={`${weatherStyles.searchButton} shrink-0`}
                         onClick={() => getWeather()}
                     >
                         Search
                     </button>
                     <button
                         type="button"
-                        className={weatherStyles.locationButton}
+                        className={`${weatherStyles.locationButton} shrink-0`}
                         onClick={() => userBasedWeather()}
                         title="Use current location"
                     >
