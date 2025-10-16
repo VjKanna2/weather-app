@@ -1,7 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
+.LoginContainer_Form {
+    background: #000000a3;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.LoginContainer_Form:hover {
+    border-color: rgba(9, 87, 222, 0.3);
+    box-shadow: 0 20px 50px rgba(9, 87, 222, 0.15);
+    transform: translateY(-2px);
+}
+
 .switchLogin {
     font-family: 'Roboto';
+    font-weight: 600;
+    padding: .5rem;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.switchLogin:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
 }
 
 .logoImg {
@@ -29,9 +54,22 @@
     font-family: 'Roboto';
     color: white;
     background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
     width: 100%;
+    transition: all 0.3s ease;
+}
+
+.textBox::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.textBox:focus {
+    border-color: rgba(9, 87, 222, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(9, 87, 222, 0.1);
 }
 
 .forgotPassword {
@@ -39,6 +77,12 @@
     color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.forgotPassword:hover {
+    color: #0957DE;
+    text-decoration: underline;
 }
 
 .loginBtn {
@@ -48,9 +92,14 @@
     width: 100%;
 }
 
+.loginBtn:hover {
+    background: #0747b3;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(9, 87, 222, 0.3);
+}
+
 .line {
-    color: lightgray;
-    border-bottom: 1px solid;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
     width: 30%;
 }
 
@@ -59,6 +108,12 @@
     color: #0957DE;
     background: #FFFFFF;
     width: 100%;
+}
+
+.noLoginBtn:hover {
+    background: rgba(9, 87, 222, 0.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(9, 87, 222, 0.1);
 }
 
 .error {
@@ -70,4 +125,30 @@
     text-align: left;
     width: 100%;
     margin-top: .20rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .textBox {
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* Animation */
+@keyframes themePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(9, 87, 222, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(9, 87, 222, 0);
+    }
+}
+
+.switchLogin:hover,
+.loginBtn:hover,
+.noLoginBtn:hover {
+    animation: themePulse 1.5s infinite;
 }

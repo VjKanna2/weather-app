@@ -119,7 +119,7 @@ const LoginForm = () => {
                     className={`LoginContainer_headerLogo ${loginStyles.logoImg} absolute top-[10px] right-[20px]`}
                 />
 
-                <form className='LoginContainer_Form glass-effect w-[310px] max-w-[350px] m-auto py-3 px-4 flex flex-col items-center text-center'
+                <form className={`${loginStyles.LoginContainer_Form} w-[310px] max-w-[350px] m-auto py-3 px-4 flex flex-col items-center text-center`}
                     onSubmit={handleSubmitForm}
                 >
                     <div className="LoginContainer_Form-Switch w-full flex items-center justify-between">
