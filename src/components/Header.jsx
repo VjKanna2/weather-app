@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { clearState, getUserData, loggedUserName, logOut, sessionStatus } from '@/app/slices/User';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
@@ -12,6 +12,7 @@ const Header = () => {
 
     const dispatch = useDispatch();
     const route = useRouter();
+    const popupRef = useRef();
 
     const userName = useSelector(loggedUserName);
     const session = useSelector(sessionStatus);
@@ -29,7 +30,7 @@ const Header = () => {
 
     const togglePopup = () => {
         setIsPopupOpen(!isPopupOpen);
-    };
+    }
 
     useEffect(() => {
         route.prefetch('/login');
@@ -37,7 +38,21 @@ const Header = () => {
         if (userName !== '') {
             route.prefetch(`/profile/${userName}`);
         }
-    }, []);
+
+        const handleClickOutside = (e) => {
+            if (popupRef.current && !popupRef.current.contains(e.target)) {
+                setIsPopupOpen(false);
+            }
+        }
+
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('touchstart', handleClickOutside);
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('touchstart', handleClickOutside);
+        }
+    }, [])
 
     useEffect(() => {
         if (session === 'loggedOut') {
@@ -85,12 +100,32 @@ const Header = () => {
     }
 
     const popUpContents = [
-        { label: 'Home', onClick: () => navigateFromMenu('/') },
+        {
+            label: 'Home', onClick: () => {
+                setIsLoading(true);
+                navigateFromMenu('/');
+            }
+        },
         ...(isLoggedIn ? [
-            { label: 'Profile', onClick: () => navigateFromMenu(`/profile/${userName}`) },
-            { label: 'Log out', onClick: () => navigateFromMenu('logout') },
+            {
+                label: 'Profile', onClick: () => {
+                    setIsLoading(true);
+                    navigateFromMenu(`/profile/${userName}`);
+                }
+            },
+            {
+                label: 'Log out', onClick: () => {
+                    setIsLoading(true);
+                    navigateFromMenu('logout');
+                }
+            },
         ] : [
-            { label: 'Login', onClick: () => navigateFromMenu('/login') },
+            {
+                label: 'Login', onClick: () => {
+                    setIsLoading(true);
+                    navigateFromMenu('/login')
+                }
+            },
         ])
     ];
 
@@ -109,7 +144,7 @@ const Header = () => {
                 }
 
                 {isPopupOpen && (
-                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-[2]">
+                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-[2]" ref={popupRef}>
                         <div className="px-4 py-2 text-sm">
                             Hey, <span className='text-[#0957DE] font-bold'>{isLoggedIn ? userName : 'User'}!</span>
                         </div>

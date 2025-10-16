@@ -7,6 +7,7 @@ const initialState = {
     userMail: '',
     userJoinedOn: '',
     home: '',
+    loggenOn: '',
     favs: [],
     session: '',
 }
@@ -29,6 +30,7 @@ export const userSlice = createSlice({
             state.userMail = '',
             state.userJoinedOn = '',
             state.home = '',
+            state.loggenOn = '',
             state.favs = [],
             state.session = 'loggedOut'
         },
@@ -44,6 +46,7 @@ export const userSlice = createSlice({
                 state.userMail = action.payload.mailId,
                 state.userJoinedOn = action.payload.joinedOn,
                 state.home = action.payload.home,
+                state.loggenOn = action.payload.loggenOn,
                 state.favs = action.payload.favs,
                 state.session = 'loggedIn'
             })
@@ -55,6 +58,7 @@ export const loggedUserName = state => state.user.userName
 export const loggedUserMail = state => state.user.userMail
 export const loggedUserJoinedOn = state => state.user.userJoinedOn
 export const loggedUserHome = state => state.user.home
+export const userLoggedOn = state => state.user.loggenOn
 export const loggedUserFavs = state => state.user.favs
 export const sessionStatus = state => state.user.session
 

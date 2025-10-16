@@ -22,6 +22,10 @@ const UserSchema = new mongoose.Schema({
         unique: true
     },
     home: LocationSchema,
+    loggenOn: {
+        type: Date,
+        default: null
+    },
     favs: [LocationSchema]
 }, { timestamps: true });
 
