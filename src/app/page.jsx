@@ -23,7 +23,7 @@ const Home = () => {
     const [location, setLocation] = useState('');
     const [weatherData, setWeatherData] = useState({});
 
-    const [srcVideo, setSrcVideo] = useState(setDynamicBackground("sunny"));
+    const [srcVideo, setSrcVideo] = useState(setDynamicBackground("morning"));
     const [videoSpeed, setVideoSpeed] = useState(1);
 
     const [popup, setPopup] = useState({

@@ -146,7 +146,7 @@ const WeatherReport = ({ location, setLocation, getWeather, userBasedWeather, we
 
         // </div >
 
-        <div className="relative  mx-auto py-12">
+        <div className="relative mx-auto">
             <div className="relative w-full sm:max-w-2xl mx-auto mb-8">
                 <div className={`flex items-stretch ${weatherStyles.searchBar}`}>
                     <input
@@ -178,7 +178,7 @@ const WeatherReport = ({ location, setLocation, getWeather, userBasedWeather, we
                 </div>
             </div>
             {data && Object.keys(data).length > 0 && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 lg:items-start">
                     <div className={`lg:col-span-2 ${weatherStyles.mainCard} p-4 md:p-8 overflow-hidden`}>
                         <div className="flex items-center mb-8">
                             <div className={`${weatherStyles.locationIcon} mr-4`}>

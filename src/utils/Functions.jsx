@@ -1,4 +1,4 @@
-import { CLEAR_SKY, CLOUDINARY_BASE, CLOUDS, DRIZZLE, DUST, EVENING, FOG, NIGHT, RAINY, SNOW, SUNNY, THUNDER } from "./Urls";
+import { CLEAR_SKY, CLOUDINARY_BASE, CLOUDS, DRIZZLE, DUST, EVENING, FOG, MORNING, NIGHT, RAINY, SNOW, SUNNY, THUNDER } from "./Urls";
 
 // Latitude & Longitude
 export function getUserLocation() {
@@ -68,8 +68,10 @@ export function setDynamicBackground(weather) {
 
         snow: SNOW,
 
-        sunny: SUNNY,
-        morning: SUNNY,
+        // sunny: SUNNY,
+
+        sunny: MORNING,
+        morning: MORNING,
 
         thunder: THUNDER,
 
