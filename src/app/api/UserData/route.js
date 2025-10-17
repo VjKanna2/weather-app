@@ -17,7 +17,8 @@ export const GET = async (request) => {
         mailId: data.mailId,
         joinedOn: data.createdAt,
         home: data?.home ? data.home : '',
-        loggenOn: data.loggenOn
+        loggedOn: data.loggedOn,
+        lastVisit: data.lastVisit
     }
 
     return NextResponse.json({ 'Status': 'Success', 'Data': userData })

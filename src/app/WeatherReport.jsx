@@ -147,7 +147,7 @@ const WeatherReport = ({ location, setLocation, getWeather, userBasedWeather, we
         // </div >
 
         <div className="relative mx-auto">
-            <div className="relative w-full sm:max-w-2xl mx-auto mb-8">
+            <div className="relative w-full sm:max-w-2xl mx-auto mb-6 sm:mb-8">
                 <div className={`flex items-stretch ${weatherStyles.searchBar}`}>
                     <input
                         type="text"
