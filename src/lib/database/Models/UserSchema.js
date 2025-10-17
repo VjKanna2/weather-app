@@ -22,7 +22,11 @@ const UserSchema = new mongoose.Schema({
         unique: true
     },
     home: LocationSchema,
-    loggenOn: {
+    loggedOn: {
+        type: Date,
+        default: null
+    },
+    lastVisit: {
         type: Date,
         default: null
     },

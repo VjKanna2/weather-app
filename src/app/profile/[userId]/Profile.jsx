@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { getUserData, loggedUserHome, loggedUserJoinedOn, loggedUserMail, loggedUserName, userLoggedOn } from '@/app/slices/User'
+import { getUserData, lastVisit, loggedUserHome, loggedUserJoinedOn, loggedUserMail, loggedUserName, userLoggedOn } from '@/app/slices/User'
 import { useRouter } from 'next/navigation'
 import profileStyles from '@/styles/Profile.module.css'
 import { PostApi } from '@/lib/ApiCall'
@@ -18,7 +18,8 @@ const Profile = ({ paramsValue }) => {
     const mail = useSelector(loggedUserMail);
     const joinedOn = useSelector(loggedUserJoinedOn);
     const home = useSelector(loggedUserHome);
-    const loggenOn = useSelector(userLoggedOn);
+    const loggedOn = useSelector(userLoggedOn);
+    const lastVisitTime = useSelector(lastVisit);
 
     const [isLoading, setIsLoading] = useState(false);
     const [showAddEdit, setShowAddEdit] = useState(false);
@@ -87,7 +88,14 @@ const Profile = ({ paramsValue }) => {
                                 ✓ Verified
                             </span>
                         </div>
-                        <p className={`${profileStyles.lastActive} mt-3`}>Logged On: {new Date(loggenOn).toLocaleString("en-GB", { timeZone: "Asia/Kolkata" })}</p>
+                        <p className={`${profileStyles.activeStatus} mt-3`}>
+                            Logged On: {new Date(loggedOn).toLocaleString("en-GB", { timeZone: "Asia/Kolkata" })}
+                        </p>
+                        {lastVisitTime &&
+                            <p className={`${profileStyles.activeStatus} mt-3`}>
+                                Last Visit: {new Date(lastVisitTime).toLocaleString("en-GB", { timeZone: "Asia/Kolkata" })}
+                            </p>
+                        }
                     </div>
                 </div>
             </div>

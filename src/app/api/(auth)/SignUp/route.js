@@ -32,7 +32,8 @@ export const POST = async (request) => {
         name: username,
         mailId: mailId,
         password: hashed,
-        loggenOn: new Date()
+        loggedOn: new Date(),
+        lastVisit: null
     });
 
     const data = await UserData.find({ mailId: mailId });

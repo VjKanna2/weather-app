@@ -88,11 +88,10 @@
     border-color: rgba(34, 197, 94, 0.3);
 }
 
-.lastActive {
+.activeStatus {
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.7);
 }
-
 
 .infoTitle {
     font-size: 1.125rem;
