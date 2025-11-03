@@ -1,3 +1,4 @@
+import { decrypt } from "@/lib/auth/security";
 import { getToken, REFRESH_TOKEN, refreshToken, TOKEN } from "@/lib/auth/TokenAuth";
 import { ConnectDB } from "@/lib/database/ConnectDB";
 import UserData from "@/lib/database/Models/UserSchema";
@@ -6,7 +7,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (request) => {
 
-    const { username, mailId, password, confirmPassword } = await request.json();
+    const { data } = await request.json();
+    const { username, mailId, password, confirmPassword } = decrypt(data);
 
     if (password !== confirmPassword) {
         return NextResponse.json({ 'Status': 'Success', 'Message': 'Password Not Matched' });
@@ -36,10 +38,10 @@ export const POST = async (request) => {
         lastVisit: null
     });
 
-    const data = await UserData.find({ mailId: mailId });
+    const dataFromDb = await UserData.find({ mailId: mailId });
 
-    const token = await getToken(data[0]);
-    const refresh = await refreshToken(data[0]);
+    const token = await getToken(dataFromDb[0]);
+    const refresh = await refreshToken(dataFromDb[0]);
 
     const response = NextResponse.json({ 'Status': 'Success', 'Message': 'Welcome New User' });
 

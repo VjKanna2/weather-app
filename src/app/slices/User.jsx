@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { GetApi } from "@/lib/ApiCall";
+import { GetApi } from "@/utils/ApiCall";
 
 const initialState = {
     userId: '',

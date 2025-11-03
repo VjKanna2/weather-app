@@ -4,9 +4,9 @@ import loginStyles from '@/styles/LoginForm.module.css'
 import { useRouter } from 'next/navigation';
 import Spinner from '@/components/Spinner';
 import { LOGIN, SIGNUP, VERIFYMAIL } from '@/utils/Urls';
-import { PostApi } from '@/lib/ApiCall';
+import { PostApi } from '@/utils/ApiCall';
 import Backgrounds from '@/components/Backgrounds'
-import { currentTime, setDynamicBackground } from '@/utils/Functions'
+import { currentTime, encrypt, setDynamicBackground } from '@/utils/Functions'
 
 const LoginForm = () => {
 
@@ -78,14 +78,18 @@ const LoginForm = () => {
         if (!validation()) return;
 
         const url = isLogin ? LOGIN : !isLogin && signUpCount === 0 ? VERIFYMAIL : SIGNUP;
-        const payload = (!isLogin && signUpCount === 1) ? loginCredentials :
-            (!isLogin && signUpCount === 0) ? {
-                username: loginCredentials.username,
-                mailId: loginCredentials.mailId
-            } : {
-                mailId: loginCredentials.mailId,
-                password: loginCredentials.password,
-            };
+        const payload = {
+            data: encrypt((!isLogin && signUpCount === 1) ?
+                loginCredentials
+                :
+                (!isLogin && signUpCount === 0) ? {
+                    username: loginCredentials.username,
+                    mailId: loginCredentials.mailId
+                } : {
+                    mailId: loginCredentials.mailId,
+                    password: loginCredentials.password,
+                })
+        };
 
         try {
             setIsLoading(true);

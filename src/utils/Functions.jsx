@@ -1,3 +1,4 @@
+import cryptoJs from "crypto-js";
 import { CLEAR_SKY, CLOUDINARY_BASE, CLOUDS, DRIZZLE, DUST, EVENING, FOG, MORNING, NIGHT, RAINY, SNOW, SUNNY, THUNDER } from "./Urls";
 
 // Latitude & Longitude
@@ -46,6 +47,12 @@ export function currentTime() {
         return 'night';
     }
 };
+
+// Encryption
+export const encrypt = (data) => {
+    const secret = process.env.NEXT_PUBLIC_ENCRYPTION_SECRET_KEY;
+    return cryptoJs.AES.encrypt(JSON.stringify(data), secret).toString();
+}
 
 // Dynamic Background
 export function setDynamicBackground(weather) {

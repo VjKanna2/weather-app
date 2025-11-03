@@ -1,10 +1,12 @@
+import { decrypt } from "@/lib/auth/security";
 import { ConnectDB } from "@/lib/database/ConnectDB";
 import UserData from "@/lib/database/Models/UserSchema";
 import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (request) => {
 
-    const { username, mailId } = await request.json();
+    const { data } = await request.json();
+    const { username, mailId } = decrypt(data);
 
     await ConnectDB();
     const isThereUser = await UserData.find({ mailId: mailId });
