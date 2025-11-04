@@ -7,8 +7,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (request) => {
 
-    const { data } = await request.json();
-    const { username, mailId, password, confirmPassword } = decrypt(data);
+    const { data, text } = await request.json();
+    const { username, mailId, password, confirmPassword } = decrypt(data, text);
 
     if (password !== confirmPassword) {
         return NextResponse.json({ 'Status': 'Success', 'Message': 'Password Not Matched' });

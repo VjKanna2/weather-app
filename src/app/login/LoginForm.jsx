@@ -3,8 +3,8 @@ import React, { useState } from 'react'
 import loginStyles from '@/styles/LoginForm.module.css'
 import { useRouter } from 'next/navigation';
 import Spinner from '@/components/Spinner';
-import { LOGIN, SIGNUP, VERIFYMAIL } from '@/utils/Urls';
-import { PostApi } from '@/utils/ApiCall';
+import { KEY, LOGIN, SIGNUP, VERIFYMAIL } from '@/utils/Urls';
+import { GetApi, PostApi } from '@/utils/ApiCall';
 import Backgrounds from '@/components/Backgrounds'
 import { currentTime, encrypt, setDynamicBackground } from '@/utils/Functions'
 
@@ -73,13 +73,26 @@ const LoginForm = () => {
         return !isThereError;
     };
 
+    const getKey = async () => {
+        try {
+            const response = await GetApi(KEY);
+            if (response.data != null) {
+                return response.data?.text;
+            }
+        } catch (error) {
+            console.error('Error getting key :', error);
+        }
+    }
+
     const handleSubmitForm = async (e) => {
         e.preventDefault();
         if (!validation()) return;
 
+        const key = await getKey();
+        if (!key) return;
         const url = isLogin ? LOGIN : !isLogin && signUpCount === 0 ? VERIFYMAIL : SIGNUP;
         const payload = {
-            data: encrypt((!isLogin && signUpCount === 1) ?
+            data: encrypt(((!isLogin && signUpCount === 1) ?
                 loginCredentials
                 :
                 (!isLogin && signUpCount === 0) ? {
@@ -88,7 +101,8 @@ const LoginForm = () => {
                 } : {
                     mailId: loginCredentials.mailId,
                     password: loginCredentials.password,
-                })
+                }), key),
+            text: key
         };
 
         try {
@@ -120,7 +134,7 @@ const LoginForm = () => {
             <div className='LoginContainer flex items-center justify-center h-full'>
 
                 <img src="images/Icon2.jpg"
-                    className={`LoginContainer_headerLogo ${loginStyles.logoImg} absolute top-[10px] right-[20px]`}
+                    className={`LoginContainer_headerLogo ${loginStyles.logoImg} absolute top-2.5 right-5`}
                 />
 
                 <form className={`${loginStyles.LoginContainer_Form} w-[310px] max-w-[350px] m-auto py-3 px-4 flex flex-col items-center text-center`}

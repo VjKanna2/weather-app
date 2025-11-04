@@ -5,8 +5,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (request) => {
 
-    const { data } = await request.json();
-    const { username, mailId } = decrypt(data);
+    const { data, text } = await request.json();
+    const { username, mailId } = decrypt(data, text);
 
     await ConnectDB();
     const isThereUser = await UserData.find({ mailId: mailId });

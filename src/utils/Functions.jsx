@@ -49,9 +49,8 @@ export function currentTime() {
 };
 
 // Encryption
-export const encrypt = (data) => {
-    const secret = process.env.NEXT_PUBLIC_ENCRYPTION_SECRET_KEY;
-    return cryptoJs.AES.encrypt(JSON.stringify(data), secret).toString();
+export const encrypt = (data, key) => {
+    return cryptoJs.AES.encrypt(JSON.stringify(data), key).toString();
 }
 
 // Dynamic Background

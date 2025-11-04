@@ -7,8 +7,8 @@ import { decrypt } from '@/lib/auth/security';
 
 export const POST = async (request) => {
 
-    const { data } = await request.json();
-    const { mailId, password } = decrypt(data);
+    const { data, text } = await request.json();
+    const { mailId, password } = decrypt(data, text);
 
     await ConnectDB();
 
