@@ -1,7 +1,6 @@
-import cryptoJs from "crypto-js";
 import { NextResponse } from "next/server";
 
 export async function GET() {
-    const encryptionKey = cryptoJs.randomUUID();
-    return NextResponse.json({ text: encryptionKey });
+    const key = crypto.randomUUID();  // crypto only works on NextJS API Routes & Node Server
+    return NextResponse.json({ text: key });
 }
