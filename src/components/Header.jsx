@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { clearState, getUserData, loggedUserName, logOut, sessionStatus } from '@/app/slices/User';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/navigation';
-import { PostApi } from '@/lib/ApiCall';
+import { PostApi } from '@/utils/ApiCall';
 import { LOGOUT } from '@/utils/Urls';
 import PopUp from './PopUp';
 import Loader from './Loader';

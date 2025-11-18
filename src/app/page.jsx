@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import { LOCATION_SEARCH } from '@/utils/Urls';
-import { PostApi, GetApi } from '@/lib/ApiCall';
+import { PostApi, GetApi } from '@/utils/ApiCall';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserData, loggedUserHome, loggedUserId } from '@/app/slices/User';
 import { camelCase, getUserLocation, setDynamicBackground } from '@/utils/Functions';

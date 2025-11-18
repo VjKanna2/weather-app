@@ -1,5 +1,7 @@
 export const API_URL = '/api/'
 export const LOGIN = 'Login'
+export const KEY = 'Key'
+export const FORGOT_PASS = 'ForgotPassword'
 export const SIGNUP = 'SignUp'
 export const LOGOUT = 'Logout'
 export const VERIFYMAIL = 'SignUp/VerifyMail'

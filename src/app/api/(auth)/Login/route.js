@@ -3,10 +3,12 @@ import { getToken, REFRESH_TOKEN, refreshToken, TOKEN } from "@/lib/auth/TokenAu
 import { NextRequest, NextResponse } from "next/server";
 import { ConnectDB } from '@/lib/database/ConnectDB';
 import UserData from '@/lib/database/Models/UserSchema';
+import { decrypt } from '@/lib/auth/security';
 
 export const POST = async (request) => {
 
-    const { mailId, password } = await request.json();
+    const { data, text } = await request.json();
+    const { mailId, password } = decrypt(data, text);
 
     await ConnectDB();
 
