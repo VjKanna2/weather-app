@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 const SECRET_KEY = process.env.SECRET_JWT_KEY
 const REFRESH_KEY = process.env.SECRET_REFRESH
+const MAIL_KEY = process.env.MAIL_TOKEN_SECRET_KEY
 
 export const TOKEN = 'Sky_Next_Token';
 export const REFRESH_TOKEN = 'Refresh_Sky_Next_Token';
@@ -23,6 +24,14 @@ export const refreshToken = (user) => {
     )
 }
 
+export const createResetToken = (user) => {
+    return jwt.sign(
+        { id: user._id, mailId: user.mailId },
+        MAIL_KEY,
+        { expiresIn: '30m' }
+    )
+}
+
 export const verifyToken = (token) => {
     try {
         return jwt.verify(token, SECRET_KEY);
@@ -34,6 +43,14 @@ export const verifyToken = (token) => {
 export const verifyRefreshToken = (token) => {
     try {
         return jwt.verify(token, REFRESH_KEY);
+    } catch (err) {
+        return null;
+    }
+}
+
+export const verifyResetToken = (token) => {
+    try {
+        return jwt.verify(token, MAIL_KEY);
     } catch (err) {
         return null;
     }

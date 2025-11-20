@@ -1,5 +1,6 @@
 import cryptoJs from "crypto-js";
-import { CLEAR_SKY, CLOUDINARY_BASE, CLOUDS, DRIZZLE, DUST, EVENING, FOG, MORNING, NIGHT, RAINY, SNOW, SUNNY, THUNDER } from "./Urls";
+import { CLEAR_SKY, CLOUDINARY_BASE, CLOUDS, DRIZZLE, DUST, EVENING, FOG, KEY, MORNING, NIGHT, RAINY, SNOW, SUNNY, THUNDER } from "./Urls";
+import { GetApi } from "./ApiCall";
 
 // Latitude & Longitude
 export function getUserLocation() {
@@ -47,6 +48,18 @@ export function currentTime() {
         return 'night';
     }
 };
+
+// Encrypt Key
+export const getKey = async () => {
+    try {
+        const response = await GetApi(KEY);
+        if (response.data != null) {
+            return response.data?.text;
+        }
+    } catch (error) {
+        console.error('Error getting key :', error);
+    }
+}
 
 // Encryption
 export const encrypt = (data, key) => {
