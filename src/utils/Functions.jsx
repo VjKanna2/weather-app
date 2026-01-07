@@ -104,3 +104,10 @@ export function setDynamicBackground(weather) {
         }
     }
 };
+
+export function isMoreThan10Mins(time1, time2) {
+    const diffMs = Math.abs(time2 - time1);
+    const tenMins = 10 * 60 * 1000;
+
+    return diffMs > tenMins;
+}

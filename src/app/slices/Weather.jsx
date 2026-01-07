@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
-    data: null
+    data: null,
+    addedOn: null
 }
 
 export const weatherSlice = createSlice({
@@ -10,11 +11,13 @@ export const weatherSlice = createSlice({
     reducers: {
         updateWeather: (state, action) => {
             state.data = action.payload
+            state.addedOn = new Date().toISOString();
         }
     }
 })
 
-export const lastWeatherData = state => state.data;
+export const currentLocationWeather = state => state.weather.data;
+export const weatherUpdatedOn = state => state.weather.addedOn;
 
 export const { updateWeather } = weatherSlice.actions;
 
