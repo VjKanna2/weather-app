@@ -11,7 +11,7 @@ import WeatherReport from './WeatherReport';
 import PopUp from '@/components/PopUp';
 import Loader from '@/components/Loader';
 import '@/styles/global.css';
-import { currentLocationWeather, updateWeather, weatherUpdatedOn } from './slices/Weather';
+import { currentLocationWeather, savedSearchReponse, storeSearchResponse, storeCurrentWeather, weatherUpdatedOn } from './slices/Weather';
 
 const Home = () => {
 
@@ -22,6 +22,7 @@ const Home = () => {
     const home = useSelector(loggedUserHome);
     const storedWeather = useSelector(currentLocationWeather);
     const storedOn = useSelector(weatherUpdatedOn);
+    const savedSearch = useSelector(savedSearchReponse);
 
     const [location, setLocation] = useState('');
     const [weatherData, setWeatherData] = useState({});
@@ -121,7 +122,7 @@ const Home = () => {
                     const weather = (data.Data.weather[0]?.main).toLowerCase();
                     setSrcVideo(setDynamicBackground(weather));
                     setWeatherState(data?.Data);
-                    if (!lat && !lon) dispatch(updateWeather(data?.Data));
+                    if (!lat && !lon) dispatch(storeCurrentWeather(data?.Data));
                     const isSetHomeShown = sessionStorage.getItem('AskSetHome');
                     if (userId && home === '' && (isSetHomeShown !== true || isSetHomeShown == null || isSetHomeShown == undefined)) {
                         sessionStorage.setItem('AskSetHome', true);
@@ -176,12 +177,18 @@ const Home = () => {
         }
         try {
             setIsLoading(true);
+            if ((location in savedSearch) && !isMoreThan10Mins(savedSearch[location][1], new Date())) {
+                setSrcVideo(setDynamicBackground(savedSearch[location][0].weather[0]?.main.toLowerCase()));
+                setWeatherState(savedSearch[location][0]);
+                return;
+            }
             const response = await GetApi(LOCATION_SEARCH + (location ? location : place));
             const data = response.data;
             if (data !== null && data?.Status === 'Success') {
                 const weatherBackground = (data?.Data.weather[0]?.main).toLowerCase();
                 setSrcVideo(setDynamicBackground(weatherBackground));
                 setWeatherState(data?.Data);
+                dispatch(storeSearchResponse({ key: location, value: data?.Data }));
             } else if (response.status === 401) {
                 setPopup({ show: true, message: 'Please Login To Continue', image: '/images/LoginToContinue.svg', actions: [] });
             } else if (data.Status === 'Not Found') {
