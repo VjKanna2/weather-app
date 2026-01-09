@@ -8,7 +8,7 @@ import { LOGOUT } from '@/utils/Urls';
 import PopUp from './PopUp';
 import Loader from './Loader';
 
-const Header = () => {
+const Header = ({ resetpass = false }) => {
 
     const dispatch = useDispatch();
     const route = useRouter();
@@ -128,6 +128,14 @@ const Header = () => {
             },
         ])
     ];
+
+    if (resetpass) {
+        return (
+            <div className='w-full py-3 px-6 flex justify-end items-center'>
+                <img src="/images/Icon.png" data-aos="zoom-in" className='w-[75px] rounded-full' />
+            </div>
+        )
+    }
 
     return (
         <div className='w-full py-3 px-6 flex justify-between items-center'>

@@ -5,12 +5,13 @@ import { LOCATION_SEARCH } from '@/utils/Urls';
 import { PostApi, GetApi } from '@/utils/ApiCall';
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserData, loggedUserHome, loggedUserId } from '@/app/slices/User';
-import { camelCase, getUserLocation, setDynamicBackground } from '@/utils/Functions';
+import { camelCase, getUserLocation, isMoreThan10Mins, setDynamicBackground } from '@/utils/Functions';
 import Backgrounds from '@/components/Backgrounds';
 import WeatherReport from './WeatherReport';
 import PopUp from '@/components/PopUp';
 import Loader from '@/components/Loader';
 import '@/styles/global.css';
+import { currentLocationWeather, savedSearchReponse, storeSearchResponse, storeCurrentWeather, weatherUpdatedOn } from './slices/Weather';
 
 const Home = () => {
 
@@ -19,6 +20,9 @@ const Home = () => {
 
     const userId = useSelector(loggedUserId);
     const home = useSelector(loggedUserHome);
+    const storedWeather = useSelector(currentLocationWeather);
+    const storedOn = useSelector(weatherUpdatedOn);
+    const savedSearch = useSelector(savedSearchReponse);
 
     const [location, setLocation] = useState('');
     const [weatherData, setWeatherData] = useState({});
@@ -101,8 +105,12 @@ const Home = () => {
 
     const userBasedWeather = async (lat, lon) => {
         try {
-
             setIsLoading(true);
+            if ((!lat && !lon) && storedWeather && !isMoreThan10Mins(storedOn, new Date())) {
+                setSrcVideo(setDynamicBackground(storedWeather.weather[0]?.main.toLowerCase()));
+                setWeatherState(storedWeather);
+                return;
+            }
             let location
             if (!lat && !lon) location = await getUserLocation();
             else location = { latitude: lat, longitude: lon }
@@ -114,6 +122,7 @@ const Home = () => {
                     const weather = (data.Data.weather[0]?.main).toLowerCase();
                     setSrcVideo(setDynamicBackground(weather));
                     setWeatherState(data?.Data);
+                    if (!lat && !lon) dispatch(storeCurrentWeather(data?.Data));
                     const isSetHomeShown = sessionStorage.getItem('AskSetHome');
                     if (userId && home === '' && (isSetHomeShown !== true || isSetHomeShown == null || isSetHomeShown == undefined)) {
                         sessionStorage.setItem('AskSetHome', true);
@@ -168,12 +177,18 @@ const Home = () => {
         }
         try {
             setIsLoading(true);
+            if ((location in savedSearch) && !isMoreThan10Mins(savedSearch[location][1], new Date())) {
+                setSrcVideo(setDynamicBackground(savedSearch[location][0].weather[0]?.main.toLowerCase()));
+                setWeatherState(savedSearch[location][0]);
+                return;
+            }
             const response = await GetApi(LOCATION_SEARCH + (location ? location : place));
             const data = response.data;
             if (data !== null && data?.Status === 'Success') {
                 const weatherBackground = (data?.Data.weather[0]?.main).toLowerCase();
                 setSrcVideo(setDynamicBackground(weatherBackground));
                 setWeatherState(data?.Data);
+                dispatch(storeSearchResponse({ key: location, value: data?.Data }));
             } else if (response.status === 401) {
                 setPopup({ show: true, message: 'Please Login To Continue', image: '/images/LoginToContinue.svg', actions: [] });
             } else if (data.Status === 'Not Found') {

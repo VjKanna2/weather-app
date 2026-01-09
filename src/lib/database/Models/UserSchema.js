@@ -30,7 +30,11 @@ const UserSchema = new mongoose.Schema({
         type: Date,
         default: null
     },
-    favs: [LocationSchema]
+    favs: [LocationSchema],
+    passwordResetOn: {
+        type: Date,
+        default: null
+    },
 }, { timestamps: true });
 
 const UserData = mongoose.models.User || mongoose.model('User', UserSchema, 'Users');
