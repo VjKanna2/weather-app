@@ -47,7 +47,6 @@ export const POST = async (request) => {
     try {
         const pageUrl = `${url}/${token}`;
 
-        console.log('Page Url :', pageUrl);
         const response = await resend.emails.send({
             from: 'onboarding@resend.dev',
             to: [mailId],
